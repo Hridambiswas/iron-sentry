@@ -1,8 +1,9 @@
 """The NSE holiday calendar, checked through the risk manager."""
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 
+import config
 import risk_manager
 from risk_manager import RiskManager
 
@@ -38,3 +39,15 @@ def test_no_trading_on_holidays(monkeypatch, day):
 ])
 def test_trading_on_days_that_are_not_holidays(monkeypatch, day):
     assert _can_trade_at_11(monkeypatch, day)
+
+
+def test_calendar_covers_the_current_year():
+    year = str(date.today().year)
+    assert any(day.startswith(year) for day in config.NSE_HOLIDAYS), (
+        f"add the {year} holidays from NSE's circular to config.NSE_HOLIDAYS"
+    )
+
+
+def test_dates_are_valid_sorted_and_unique():
+    days = [date.fromisoformat(day) for day in config.NSE_HOLIDAYS]
+    assert days == sorted(set(days))
