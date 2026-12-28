@@ -83,6 +83,17 @@ def test_trading_is_blocked_outside_hours_and_on_holidays(monkeypatch, moment):
     assert RiskManager(5000.0).can_trade(5000.0)[0] is False
 
 
+@pytest.mark.parametrize("day, allowed", [
+    (12, True),    # Friday
+    (13, False),   # Saturday
+    (14, False),   # Sunday
+    (15, True),    # Monday
+])
+def test_trading_is_blocked_on_weekends(monkeypatch, day, allowed):
+    _at(monkeypatch, datetime(2026, 6, day, 11, 0))
+    assert RiskManager(5000.0).can_trade(5000.0)[0] is allowed
+
+
 def test_drawdown_halts_the_day_and_stays_halted(monkeypatch):
     _at(monkeypatch, OPEN_DAY)
     risk = RiskManager(5000.0)
