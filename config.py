@@ -59,19 +59,32 @@ MAX_CONCURRENT_PAIRS   = 1     # 1 pair at a time — preserves capital, avoid c
 DAILY_MIN_TRADES       = 1     # minimum trades per trading day
 FORCED_ENTRY_TIME      = "14:00"  # force-entry cutoff if no trades by this time (IST)
 
-# ─── NSE Holidays 2026 ───────────────────────────────────────────────────────
+# ─── NSE Holidays ────────────────────────────────────────────────────────────
+# Capital market segment, as published by NSE, including days that fall on a
+# weekend. NSE publishes the next year's list in December and can add days later.
 NSE_HOLIDAYS: List[str] = [
+    # 2026: circular NSE/CMTR/71775, same dates as
+    # https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf
+    # 15 January was added by
+    # https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf
+    "2026-01-15",  # Municipal elections in Maharashtra
     "2026-01-26",  # Republic Day
-    "2026-02-19",  # Chhatrapati Shivaji Maharaj Jayanti
-    "2026-03-14",  # Holi
-    "2026-04-10",  # Good Friday
+    "2026-02-15",  # Mahashivratri
+    "2026-03-03",  # Holi
+    "2026-03-21",  # Id-Ul-Fitr
+    "2026-03-26",  # Ram Navami
+    "2026-03-31",  # Mahavir Jayanti
+    "2026-04-03",  # Good Friday
     "2026-04-14",  # Dr. Ambedkar Jayanti
     "2026-05-01",  # Maharashtra Day
+    "2026-05-28",  # Bakri Id
+    "2026-06-26",  # Muharram
     "2026-08-15",  # Independence Day
-    "2026-08-27",  # Ganesh Chaturthi
+    "2026-09-14",  # Ganesh Chaturthi
     "2026-10-02",  # Gandhi Jayanti
-    "2026-10-21",  # Dussehra
-    "2026-11-05",  # Diwali (Laxmi Puja)
-    "2026-11-20",  # Gurunanak Jayanti
+    "2026-10-20",  # Dussehra
+    "2026-11-08",  # Diwali (Laxmi Pujan)
+    "2026-11-10",  # Diwali (Balipratipada)
+    "2026-11-24",  # Guru Nanak Jayanti
     "2026-12-25",  # Christmas
 ]

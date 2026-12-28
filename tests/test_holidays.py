@@ -1,0 +1,38 @@
+"""The NSE holiday calendar, checked through the risk manager."""
+from datetime import datetime
+
+import pytest
+
+import risk_manager
+from risk_manager import RiskManager
+
+
+def _can_trade_at_11(monkeypatch, day):
+    moment = datetime.fromisoformat(f"{day} 11:00")
+
+    class Fixed(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return moment
+    monkeypatch.setattr(risk_manager, "datetime", Fixed)
+    return RiskManager(5000.0).can_trade(5000.0)[0]
+
+
+# Weekdays on which NSE is closed
+@pytest.mark.parametrize("day", [
+    "2026-01-15", "2026-01-26", "2026-03-03", "2026-03-26", "2026-03-31",
+    "2026-04-03", "2026-04-14", "2026-05-01", "2026-05-28", "2026-06-26",
+    "2026-09-14", "2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24",
+    "2026-12-25",
+])
+def test_no_trading_on_holidays(monkeypatch, day):
+    assert not _can_trade_at_11(monkeypatch, day)
+
+
+# Trading days that an earlier version of the list had as holidays
+@pytest.mark.parametrize("day", [
+    "2026-02-19", "2026-04-10", "2026-08-27", "2026-10-21", "2026-11-05",
+    "2026-11-20",
+])
+def test_trading_on_days_that_are_not_holidays(monkeypatch, day):
+    assert _can_trade_at_11(monkeypatch, day)
