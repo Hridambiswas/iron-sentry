@@ -40,12 +40,13 @@ risk_manager.py       halts, rate limits, unfilled leg tracking
 paper_trader.py       simulated fills, positions, SQLite trade log
 telegram_bot.py       alerts and heartbeat
 watchdog_monitor.py   health checks and restarts
-test_suite.py         24 checks
+test_suite.py         24 setup checks
+tests/                behaviour tests
 ```
 
 ## Run it
 
-Needs Python 3.11.
+Needs Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/Hridambiswas/iron-sentry.git
@@ -61,7 +62,8 @@ TELEGRAM_CHAT_ID=your_chat_id
 ```
 
 ```bash
-python test_suite.py         # checks
+python test_suite.py         # setup checks
+python -m pytest tests       # behaviour tests, needs pytest
 python main.py               # the bot
 python watchdog_monitor.py   # in a second terminal
 ```
