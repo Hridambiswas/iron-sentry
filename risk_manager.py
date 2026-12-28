@@ -17,7 +17,7 @@ class RiskManager:
     Guards:
     1. Daily drawdown halt  → stops all trading if equity drops > MAX_DRAWDOWN_PCT
     2. Order rate limiter   → async token bucket (max 8 orders/sec)
-    3. Market hours check   → blocks orders outside NSE session
+    3. Market hours check   → blocks orders outside NSE session, on weekends and holidays
     4. Ghost order tracker  → flags pairs with unconfirmed legs (leg-out trap)
     5. Z-score stop-loss    → handled in ZScoreEngine, enforced here
     """
@@ -41,6 +41,8 @@ class RiskManager:
         """Master gate. Call before every order pair."""
         if self._halted:
             return False, f"HALTED: {self._halt_reason}"
+        if self._is_weekend():
+            return False, "Weekend, NSE is closed"
         if self._is_nse_holiday():
             return False, f"NSE holiday — no trading today"
         if not self._market_open():
@@ -141,6 +143,10 @@ class RiskManager:
         open_t  = time(*map(int, MARKET_OPEN_IST.split(":")))
         close_t = time(*map(int, MARKET_CLOSE_IST.split(":")))
         return open_t <= now <= close_t
+
+    @staticmethod
+    def _is_weekend() -> bool:
+        return datetime.now().weekday() >= 5   # Saturday is 5, Sunday is 6
 
     @staticmethod
     def _is_nse_holiday() -> bool:
