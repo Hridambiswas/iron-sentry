@@ -27,7 +27,7 @@ Every setting is in [`config.py`](config.py).
 | Drawdown halt | Stops all trading for the day when losses pass the limit |
 | Failed leg alert | If only one side of a pair fills, sends an alert. It does not unwind the other side automatically yet |
 | Rate limiter | Keeps order requests under the broker's limit |
-| Market hours | Blocks orders outside 09:15 to 15:30 IST and on NSE holidays |
+| Market hours | Blocks orders outside 09:15 to 15:30 IST, on weekends and on NSE holidays |
 | Watchdog | A separate process that restarts the bot and checks memory, disk, database and network |
 | Telegram | Trade alerts and a heartbeat every 15 minutes |
 
